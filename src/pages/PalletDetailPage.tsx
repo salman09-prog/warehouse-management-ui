@@ -150,7 +150,7 @@ export default function PalletDetailPage() {
             </div>
           ) : (
             <div className="movement-timeline">
-              {pallet.movements.map((movement) => {
+              {pallet.movements?.map((movement) => {
                 const isLoad = movement.movement_type === "LOAD";
 
                 return (

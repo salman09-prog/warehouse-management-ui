@@ -194,7 +194,7 @@ export default function InventoryPage() {
               <span />
             </div>
 
-            {filteredPallets.map((pallet) => (
+            {filteredPallets?.map((pallet) => (
               <Link
                 to={`/inventory/${pallet.id}`}
                 className="pallet-list-row"

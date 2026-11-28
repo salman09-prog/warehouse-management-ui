@@ -330,7 +330,7 @@ export default function OperationsPage() {
                     required
                   >
                     <option value="">Select free location</option>
-                    {availableLocations.map((location) => (
+                    {availableLocations?.map((location) => (
                       <option key={location.code} value={location.code}>
                         {location.code} · Available
                       </option>
@@ -382,7 +382,7 @@ export default function OperationsPage() {
                   required
                 >
                   <option value="">Select occupied location</option>
-                  {occupiedLocations.map((location) => (
+                  {occupiedLocations?.map((location) => (
                     <option key={location.code} value={location.code}>
                       {location.code} · {location.pallet?.pallet_number ?? "Occupied"}
                     </option>

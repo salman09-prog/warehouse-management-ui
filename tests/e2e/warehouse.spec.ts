@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { loginAs } from "./helpers";
 
-test("Inventory opens pallet details and movement history", async ({ page }) => {
+test("Inventory opens pallet details and movement history", async ({
+  page,
+}) => {
   await loginAs(page, "TECHNICIAN");
 
   await page.getByRole("link", { name: "Inventory" }).click();
@@ -16,9 +18,7 @@ test("Inventory opens pallet details and movement history", async ({ page }) => 
 
   await firstPallet.click();
 
-  await expect(
-    page.getByRole("heading", { name: palletNumber }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: palletNumber })).toBeVisible();
 
   await expect(
     page.getByRole("heading", { name: "Movement history" }),
@@ -43,7 +43,7 @@ test("Technician can load and unload a pallet", async ({ page }) => {
     .locator("option")
     .evaluateAll((options) =>
       options
-        .map((option) => (option as HTMLOptionElement).value)
+        ?.map((option) => (option as HTMLOptionElement).value)
         .filter(Boolean),
     );
 
@@ -61,9 +61,7 @@ test("Technician can load and unload a pallet", async ({ page }) => {
   await page.getByRole("button", { name: "Confirm load" }).click();
 
   await expect(
-    page.getByText(
-      `Pallet ${palletNumber} is now stored at ${destination}.`,
-    ),
+    page.getByText(`Pallet ${palletNumber} is now stored at ${destination}.`),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Unload pallet" }).click();
@@ -73,9 +71,9 @@ test("Technician can load and unload a pallet", async ({ page }) => {
   await expect(unloadSelect).toBeEnabled();
   await unloadSelect.selectOption(destination);
 
-await expect(
-  page.locator(".selected-pallet-card").getByText(palletNumber),
-).toBeVisible();
+  await expect(
+    page.locator(".selected-pallet-card").getByText(palletNumber),
+  ).toBeVisible();
 
   await page.getByRole("button", { name: "Confirm unload" }).click();
 
@@ -95,7 +93,9 @@ await expect(
   await expect(createdPallet.getByText("Unloaded")).toBeVisible();
 });
 
-test("Warehouse map automatically refreshes every three seconds", async ({ page }) => {
+test("Warehouse map automatically refreshes every three seconds", async ({
+  page,
+}) => {
   let mapRequestCount = 0;
 
   page.on("request", (request) => {
@@ -136,7 +136,8 @@ test("Inventory remains usable on a mobile viewport", async ({ page }) => {
   ).toBeVisible();
 
   const hasHorizontalPageOverflow = await page.evaluate(
-    () => document.documentElement.scrollWidth >
+    () =>
+      document.documentElement.scrollWidth >
       document.documentElement.clientWidth + 1,
   );
 

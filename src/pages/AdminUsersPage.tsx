@@ -391,7 +391,7 @@ export default function AdminUsersPage() {
               <span>ACTIONS</span>
             </div>
 
-            {users.map((user) => (
+            {users?.map((user) => (
               <div className="admin-user-row" key={user.id}>
                 <div className="admin-user-info">
                   <div className="admin-user-avatar">

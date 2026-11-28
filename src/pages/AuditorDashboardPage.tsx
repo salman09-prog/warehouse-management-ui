@@ -89,7 +89,7 @@ export default function AuditorDashboardPage() {
     [inStock, unloaded],
   );
 
-  const occupancyData = snapshots.map((snapshot) => ({
+  const occupancyData = snapshots?.map((snapshot) => ({
     date: new Date(`${snapshot.snapshot_date}T00:00:00`).toLocaleDateString(
       "en-IN",
       { day: "2-digit", month: "short" },
@@ -263,7 +263,7 @@ export default function AuditorDashboardPage() {
                     paddingAngle={4}
                     stroke="none"
                   >
-                    {statusData.map((entry, index) => (
+                    {statusData?.map((entry, index) => (
                       <Cell
                         key={entry.name}
                         fill={CHART_COLORS[index]}
@@ -289,7 +289,7 @@ export default function AuditorDashboardPage() {
         </div>
 
         <div className="snapshot-list">
-          {snapshots.map((snapshot) => (
+          {snapshots?.map((snapshot) => (
             <div className="snapshot-row" key={snapshot.snapshot_date}>
               <strong>
                 {new Date(`${snapshot.snapshot_date}T00:00:00`).toLocaleDateString(

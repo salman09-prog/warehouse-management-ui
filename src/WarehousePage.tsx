@@ -102,7 +102,7 @@ export default function WarehousePage() {
             </div>
 
             <div className="warehouse-grid warehouse-grid-premium">
-              {map.locations.map((location) => (
+              {map.locations?.map((location) => (
                 <article
                   key={location.code}
                   className={`location location--${location.state.toLowerCase()}`}
