@@ -130,7 +130,7 @@ function ProtectedLayout() {
 
           <div className="user-card">
             <div className="user-avatar">
-              {user.username.slice(0, 1).toUpperCase()}
+              {user.username?.slice(0, 1).toUpperCase()}
             </div>
             <div className="user-meta">
               <strong>{user.username}</strong>

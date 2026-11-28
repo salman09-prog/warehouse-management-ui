@@ -395,7 +395,7 @@ export default function AdminUsersPage() {
               <div className="admin-user-row" key={user.id}>
                 <div className="admin-user-info">
                   <div className="admin-user-avatar">
-                    {user.username.slice(0, 1).toUpperCase()}
+                    {user.username?.slice(0, 1).toUpperCase()}
                   </div>
                   <div>
                     <strong>{user.username}</strong>
