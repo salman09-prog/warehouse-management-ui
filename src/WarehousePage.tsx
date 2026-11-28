@@ -17,6 +17,8 @@ export default function WarehousePage() {
         "/warehouse/map/",
       );
 
+      console.log(response);
+      
       setMap(response.data);
       setLastUpdated(new Date().toISOString());
       setError("");
