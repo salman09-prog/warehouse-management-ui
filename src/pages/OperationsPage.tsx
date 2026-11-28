@@ -13,7 +13,6 @@ import { useAuth } from "../AuthContext";
 import type {
   PalletOperationResponse,
   WarehouseMapResponse,
-  WarehouseLocation,
 } from "../types";
 
 interface LoadForm {
