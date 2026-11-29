@@ -68,7 +68,7 @@ export interface WarehouseMapResponse {
   occupied_count: number;
   free_count: number;
   occupancy_percentage: number;
-  locations: WarehouseLocation[];
+  locations: WarehouseLocation[]
   generated_at: string;
 }
 
