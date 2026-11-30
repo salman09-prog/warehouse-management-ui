@@ -5,7 +5,7 @@ function getApiBaseURL(): string {
   const configuredURL =
     process.env.API_BASE_URL ??
     process.env.PLAYWRIGHT_API_BASE_URL ??
-    "http://127.0.0.1:8000";
+    "http://127.0.0.1:8000"
 
   const normalizedURL = configuredURL.replace(/\/+$/, "");
 
@@ -13,7 +13,7 @@ function getApiBaseURL(): string {
   // Accept either the server origin or an API URL already ending in /api.
   return normalizedURL.endsWith("/api")
     ? normalizedURL
-    : `${normalizedURL}/api`;
+    : `${normalizedURL}/api`
 }
 
 export default async function globalSetup(_config: FullConfig) {
