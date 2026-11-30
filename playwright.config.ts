@@ -1,4 +1,6 @@
 
+/// <reference types="node" />
+
 import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import { mkdirSync } from "node:fs";

@@ -1,4 +1,6 @@
 
+/// <reference types="node" />
+
 function requiredEnvironmentVariable(name: string): string {
   const value = process.env[name];
 

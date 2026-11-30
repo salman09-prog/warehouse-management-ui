@@ -1,4 +1,6 @@
 
+/// <reference types="node" />
+
 import type { FullConfig } from "@playwright/test";
 
 function getApiBaseURL(): string {
