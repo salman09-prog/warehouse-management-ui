@@ -1,24 +1,17 @@
+
 import { expect, type Page } from "@playwright/test";
+import { evalCredentials } from "./credentials";
 
 export type E2ERole = "ADMIN" | "TECHNICIAN" | "AUDITOR";
 
-const credentialKeys = {
-  ADMIN: ["E2E_ADMIN_USERNAME", "E2E_ADMIN_PASSWORD"],
-  TECHNICIAN: ["E2E_TECHNICIAN_USERNAME", "E2E_TECHNICIAN_PASSWORD"],
-  AUDITOR: ["E2E_AUDITOR_USERNAME", "E2E_AUDITOR_PASSWORD"],
-} as const;
+const credentialsByRole = {
+  ADMIN: evalCredentials.admin,
+  TECHNICIAN: evalCredentials.technician,
+  AUDITOR: evalCredentials.auditor
+};
 
 export async function loginAs(page: Page, role: E2ERole) {
-  const [usernameKey, passwordKey] = credentialKeys[role];
-
-  const username = process.env[usernameKey];
-  const password = process.env[passwordKey];
-
-  if (!username || !password) {
-    throw new Error(
-      `Missing ${usernameKey} or ${passwordKey} in .env.test`,
-    );
-  }
+  const { username, password } = credentialsByRole[role];
 
   await page.goto("/login");
 
